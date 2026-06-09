@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Exam Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* العلامة المائية الديناميكية لمنع الغش */
+        .watermark {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 3rem;
+            transform: rotate(-30deg);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border-top: 8px solid #d4af37; /* الإطار الذهبي العلوي */
+        }
+
+        .header-box {
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row-reverse;
+        }
+
+        .header-text-ae { text-align: right; font-size: 0.85rem; color: #333; }
+        .header-text-en { text-align: left; font-size: 0.85rem; color: #333; }
+        .logo { max-width: 65px; height: auto; }
+
+        h1 {
+            color: #111;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        /* صفحة الأسئلة (مخفية في البداية) */
+        .hidden { display: none !important; }
+        
+        .question-box {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .option-label {
+            display: block;
+            background: #f7fafc;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #edf2f7;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .option-label:hover { background: #edf2f7; }
+        .option-label input { margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- علامات مائية عشوائية خلف الكرت لتشبه الصورة -->
+    <div class="watermark" style="top: 15%; left: 5%;">EXAM SESSION</div>
+    <div class="watermark" style="top: 75%; left: 60%;">EXAM SESSION</div>
+    <div class="watermark" style="top: 40%; left: 75%;">PRACTICE MODE</div>
+
+    <div class="container">
+        <!-- واجهة تسجيل الدخول (نفس الصورة) -->
+        <div id="login-page">
+            <div class="header-box">
+                <div class="header-text-ae">
+                    <strong>الإمارات العربية المتحدة</strong><br>
+                    وزارة التربية والتعليم<br>
+                    مدرسة علي بن أبي طالب C3
+                </div>
+                <!-- يمكنك استبدال الرابط برابط شعار الوزارة الفعلي لاحقاً -->
+                <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/e/cb/Coat_of_arms_of_the_United_Arab_Emirates.svg" alt="UAE Logo">
+                <div class="header-text-en">
+                    <strong>United Arab Emirates</strong><br>
+                    Ministry of Education<br>
+                    Ali Bin Abi Taleb School C3
+                </div>
+            </div>
+
+            <h1>English Exam Practice</h1>
+            <div class="subtitle">UAE Secondary School — Grades 9 to 12</div>
+
+            <div class="input-group">
+                <label for="student-name">الاسم الكامل (Full Name):</label>
+                <input type="text" id="student-name" placeholder="e.g. Ahmed Al Mansoori" required>
+            </div>
+
+            <button class="btn" onclick="startExam()">ابدأ الاختبار / Start</button>
+        </div>
+
+        <!-- واجهة الأسئلة (تظهر بعد إدخال الاسم) -->
+        <div id="exam-page" class="hidden">
+            <h2 id="welcome-msg" style="margin-bottom: 20px; color: #764ba2;"></h2>
+            
+            <div class="question-box">
+                <p><strong>Q1. Choose the correct form: If I had studied harder, I ________ the exam.</strong></p>
+                <label class="option-label"><input type="radio" name="q1" value="A"> would pass</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> would have passed</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> will pass</label>
+            </div>
+
+            <button class="btn" onclick="submitExam()">تسليم الإجابات / Submit</button>
+        </div>
+    </div>
+
+    <script>
+        function startExam() {
+            const name = document.getElementById('student-name').value.trim();
+            if (name === "") {
+                alert("الرجاء إدخال الاسم أولاً كعبور مأمون للاختبار.");
+                return;
+            }
+            // إخفاء صفحة الدخول وإظهار صفحة الأسئلة
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('exam-page').classList.remove('hidden');
+            document.getElementById('welcome-msg').innerText = `بالتوفيق، ${name}!`;
+        }
+
+        function submitExam() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            if (!q1) {
+                alert("الرجاع الإجابة على السؤال أولاً.");
+                return;
+            }
+            if (q1.value === "B") {
+                alert("إجابة صحيحة! أحسنت.");
+            } else {
+                alert("إجابة خاطئة، حاول مرة أخرى.");
+            }
+        }
+    </script>
+</body>
+</html>
